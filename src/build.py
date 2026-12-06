@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Build _build/{index.html,index.css,preview.html} from page.yaml + src/template.html + src/index.css."""
+"""Build _build/index.html from src/page.yaml + src/template.html + src/index.css."""
 import html
 import re
-import shutil
 import sys
 from pathlib import Path
 
@@ -23,7 +22,7 @@ def lines(s):
 def need(d, *keys):
     missing = [k for k in keys if k not in d]
     if missing:
-        sys.exit(f'page.yaml: missing {", ".join(missing)}')
+        sys.exit(f'src/page.yaml: missing {", ".join(missing)}')
 
 
 def tags(d, only_highlight=False):
@@ -38,7 +37,7 @@ def tags(d, only_highlight=False):
 
 
 def times(d, key):
-    return ''.join(f'<div class="t">{esc(s[key])}</div>' for s in d['sessions'])
+    return '<div class="t">' + ' / '.join(esc(s[key]) for s in d['sessions']) + '</div>'
 
 
 def content(d, kind):
@@ -75,19 +74,19 @@ def copy(d):
         elif 'text' in b:
             text = b['text']
         else:
-            sys.exit(f'page.yaml: copy box "{b.get("label")}" needs text or auto')
+            sys.exit(f'src/page.yaml: copy box "{b.get("label")}" needs text or auto')
         boxes.append(f'<div class="cbox"><div class="cbox-label">{esc(b["label"])}</div>'
                      f'<div class="copy-text">{lines(text)}</div></div>')
     return f'<div class="copy-wrap"><div class="section-title">{esc(d["copy_title"])}</div>{"".join(boxes)}</div>'
 
 
 def main():
-    d = yaml.safe_load((ROOT / 'page.yaml').read_text())
+    d = yaml.safe_load((ROOT / 'src' / 'page.yaml').read_text())
     need(d, 'page_title', 'title', 'subtitle', 'tagline_short', 'tagline_long', 'date_short',
          'date_long', 'date_copy', 'sessions', 'sessions_note', 'audience_label', 'tags',
          'copy_title', 'copy')
     if len(d['title']) != 3:
-        sys.exit('page.yaml: title needs exactly three words/lines')
+        sys.exit('src/page.yaml: title needs exactly three words/lines')
     values = {
         'page_title': esc(d['page_title']),
         'content_square': content(d, 'square'),
@@ -100,14 +99,13 @@ def main():
     if unknown:
         sys.exit(f'template: no value for {", ".join(sorted(unknown))}')
     out = re.sub(r'{{(\w+)}}', lambda m: values[m.group(1)], tpl)
+    css = (ROOT / 'src' / 'index.css').read_text()
     out_dir = ROOT / '_build'
     out_dir.mkdir(exist_ok=True)
-    (out_dir / 'index.html').write_text(out)
-    shutil.copyfile(ROOT / 'src' / 'index.css', out_dir / 'index.css')
-    (out_dir / 'preview.html').write_text(
+    (out_dir / 'index.html').write_text(
         '<!doctype html>\n<html lang="en"><head><meta charset="UTF-8">\n'
-        '<link rel="stylesheet" href="index.css">\n</head>\n' + out + '\n</html>\n')
-    print('built _build/index.html, _build/index.css, _build/preview.html')
+        f'<style>\n{css}</style>\n</head>\n{out}\n</html>\n')
+    print('built _build/index.html')
 
 
 if __name__ == '__main__':
