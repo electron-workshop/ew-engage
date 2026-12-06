@@ -689,3 +689,92 @@ html, body{
     font-size:14px !important;
   }
 }
+/* 2612 edits: hardware exchange block + two sessions */
+.content .hw{
+  margin-top:auto;
+  align-self:flex-start;
+  border-left:6px solid var(--orange);
+  background:rgba(252,147,29,.14);
+  color:#fff !important;
+  font-family:var(--body) !important;
+  font-weight:400;
+  line-height:1.25 !important;
+}
+.hw .hw-k{
+  font-family:var(--display) !important;
+  color:var(--orange) !important;
+  letter-spacing:.03em;
+  line-height:1 !important;
+}
+.content .hw + .when{
+  margin-top:16px !important;
+}
+.sq .hw{
+  font-size:24px !important;
+  padding:10px 18px;
+}
+.sq .hw .hw-k{
+  font-size:36px !important;
+  margin-right:10px;
+}
+.sq .when .t, .mu .when .t{
+  font-size:.75em;
+  margin-top:4px;
+}
+.mu .hw{
+  font-size:18px !important;
+  padding:8px 14px;
+}
+.mu .hw .hw-k{
+  font-size:28px !important;
+  margin-right:8px;
+}
+.po .who{
+  margin-top:26px;
+}
+.po .hw{
+  padding:10px 16px;
+  max-width:560px;
+}
+.po .hw .hw-k{
+  font-size:34px !important;
+}
+.po .hw .hw-d{
+  font-size:16px !important;
+  margin-top:4px;
+  color:rgba(255,255,255,.9) !important;
+}
+.po .when .t{
+  font-size:.85em;
+}
+.po .when small{
+  font-family:var(--body) !important;
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:0;
+  color:var(--sky);
+  margin-top:8px;
+}
+.po.ink .hw{
+  border-left-color:var(--rust);
+  background:rgba(198,60,26,.07);
+}
+.po.ink .hw .hw-k{
+  color:var(--rust) !important;
+}
+.po.ink .hw .hw-d{
+  color:var(--navy) !important;
+}
+.po.ink .when small{
+  color:#2f7fb3;
+}
+.po.bw .hw{
+  border-left-color:#000;
+  background:none;
+  border-top:1.5px solid #000;
+  border-right:1.5px solid #000;
+  border-bottom:1.5px solid #000;
+}
+.po.bw .hw .hw-k, .po.bw .hw .hw-d, .po.bw .when small{
+  color:#000 !important;
+}
