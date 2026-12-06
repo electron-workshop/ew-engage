@@ -689,63 +689,33 @@ html, body{
     font-size:14px !important;
   }
 }
-/* 2612 edits: hardware exchange block + two sessions */
-.content .hw{
-  margin-top:auto;
-  align-self:flex-start;
-  border-left:6px solid var(--orange);
-  background:rgba(252,147,29,.14);
-  color:#fff !important;
-  font-family:var(--body) !important;
-  font-weight:400;
-  line-height:1.25 !important;
-}
-.hw .hw-k{
-  font-family:var(--display) !important;
+/* 2612 edits: hardware exchange tag + two sessions */
+.chip.hw{
+  border-color:var(--orange);
   color:var(--orange) !important;
-  letter-spacing:.03em;
-  line-height:1 !important;
+  font-weight:700;
 }
-.content .hw + .when{
-  margin-top:16px !important;
+.content .hw-row{
+  margin-top:auto;
 }
-.sq .hw{
-  font-size:24px !important;
-  padding:10px 18px;
+.content .hw-row + .when{
+  margin-top:14px !important;
 }
-.sq .hw .hw-k{
-  font-size:36px !important;
-  margin-right:10px;
+.sq .chip{
+  font-size:20px !important;
+  padding:8px 18px;
+}
+.mu .chip{
+  font-size:16px !important;
+  padding:6px 14px;
 }
 .sq .when .t, .mu .when .t{
-  font-size:.75em;
+  font-size:.7em;
   margin-top:4px;
-}
-.mu .hw{
-  font-size:18px !important;
-  padding:8px 14px;
-}
-.mu .hw .hw-k{
-  font-size:28px !important;
-  margin-right:8px;
-}
-.po .who{
-  margin-top:26px;
-}
-.po .hw{
-  padding:10px 16px;
-  max-width:560px;
-}
-.po .hw .hw-k{
-  font-size:34px !important;
-}
-.po .hw .hw-d{
-  font-size:16px !important;
-  margin-top:4px;
-  color:rgba(255,255,255,.9) !important;
 }
 .po .when .t{
-  font-size:.85em;
+  font-size:.8em;
+  margin-top:2px;
 }
 .po .when small{
   font-family:var(--body) !important;
@@ -755,26 +725,26 @@ html, body{
   color:var(--sky);
   margin-top:8px;
 }
-.po.ink .hw{
-  border-left-color:var(--rust);
-  background:rgba(198,60,26,.07);
-}
-.po.ink .hw .hw-k{
+.po.ink .chip.hw{
+  border-color:var(--rust);
   color:var(--rust) !important;
-}
-.po.ink .hw .hw-d{
-  color:var(--navy) !important;
 }
 .po.ink .when small{
   color:#2f7fb3;
 }
-.po.bw .hw{
-  border-left-color:#000;
-  background:none;
-  border-top:1.5px solid #000;
-  border-right:1.5px solid #000;
-  border-bottom:1.5px solid #000;
-}
-.po.bw .hw .hw-k, .po.bw .hw .hw-d, .po.bw .when small{
+.po.bw .chip.hw{
   color:#000 !important;
+  border-width:2.5px;
+}
+.po.bw .when small{
+  color:#000 !important;
+}
+.sq .when{
+  padding-bottom:28px;
+}
+.sq .when .t{
+  font-size:.65em;
+}
+.mu .when{
+  padding-bottom:22px;
 }
