@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local preview for the Muatic page export (index.html + index.css).
+# Local preview for the Mautic page export (index.html + index.css).
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -11,7 +11,7 @@ Usage: ./run.sh <command>
   build     build preview.html only
   help      this list
 
-Edit index.html / index.css; paste them back into Muatic when done. See README.md.
+Edit index.html / index.css; paste them back into Mautic when done. See README.md.
 EOF
 }
 
