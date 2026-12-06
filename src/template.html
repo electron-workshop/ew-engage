@@ -34,7 +34,7 @@
 
   // fit: if a card's text runs into the logo strip, shrink the title, then the tagline,
   // then the date (never below the given fraction) until it clears
-  const fit = () => $$('.card .content').forEach(c => {
+  const fitText = () => $$('.card .content').forEach(c => {
     const over = () => c.scrollHeight > c.clientHeight + 1;
     [['.title', .7], ['.tag', .8], ['.when', .8]].forEach(([sel, min]) => {
       const el = c.querySelector(sel);
@@ -44,7 +44,7 @@
     });
     if (over()) console.warn('text does not fit:', c.closest('.card').dataset.name);
   });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitText);
 
   $$('.card .logos').forEach(row => {
     if (!LOGOS || row.querySelector('img')) return; // the Mautic script has no logos: they're baked into the HTML

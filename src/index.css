@@ -788,3 +788,14 @@ html, body{
   -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.18) 50%, #000 88%);
   mask-image:linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.18) 50%, #000 88%);
 }
+
+/* posters: wider tagline and tag rows (fewer lines), and a clear gap above the date */
+.po .tag{
+  max-width:640px;
+}
+.po .chips{
+  max-width:680px;
+}
+.po .who + .when{
+  padding-top:22px;
+}
