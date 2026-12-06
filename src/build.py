@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build index.html and preview.html from page.yaml + src/template.html + index.css."""
+"""Build _build/{index.html,index.css,preview.html} from page.yaml + src/template.html + src/index.css."""
 import html
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -99,11 +100,14 @@ def main():
     if unknown:
         sys.exit(f'template: no value for {", ".join(sorted(unknown))}')
     out = re.sub(r'{{(\w+)}}', lambda m: values[m.group(1)], tpl)
-    (ROOT / 'index.html').write_text(out)
-    (ROOT / 'preview.html').write_text(
+    out_dir = ROOT / '_build'
+    out_dir.mkdir(exist_ok=True)
+    (out_dir / 'index.html').write_text(out)
+    shutil.copyfile(ROOT / 'src' / 'index.css', out_dir / 'index.css')
+    (out_dir / 'preview.html').write_text(
         '<!doctype html>\n<html lang="en"><head><meta charset="UTF-8">\n'
         '<link rel="stylesheet" href="index.css">\n</head>\n' + out + '\n</html>\n')
-    print('built index.html, preview.html')
+    print('built _build/index.html, _build/index.css, _build/preview.html')
 
 
 if __name__ == '__main__':

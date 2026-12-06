@@ -1,26 +1,24 @@
 #!/usr/bin/env bash
-# Local preview for the Mautic page export (index.html + index.css).
+# Builds the Mautic page from page.yaml into _build/.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 help() {
-  cat <<'EOF'
+  cat <<'H'
 Usage: ./run.sh <command>
 
-  preview   build from page.yaml, then open preview.html
-  build     build index.html + preview.html from page.yaml
+  build     build _build/ (index.html, index.css, preview.html) from page.yaml + src/
+  open      build, then open _build/preview.html
   help      this list
 
-Edit page.yaml (text) and index.css (look); paste index.html + index.css into Mautic. See README.md.
-EOF
+Text: page.yaml. Look: src/index.css. Paste _build/index.{html,css} into Mautic. See README.md.
+H
 }
 
-build() {
-  python3 -I src/build.py
-}
+build() { python3 -I src/build.py; }
 
 case "${1:-help}" in
-  preview) build; xdg-open preview.html >/dev/null 2>&1 & ;;
-  build)   build ;;
-  *)       help ;;
+  build) build ;;
+  open)  build; xdg-open _build/preview.html >/dev/null 2>&1 & ;;
+  *)     help ;;
 esac
