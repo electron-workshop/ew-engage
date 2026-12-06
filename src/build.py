@@ -25,15 +25,13 @@ def need(d, *keys):
         sys.exit(f'src/page.yaml: missing {", ".join(missing)}')
 
 
-def tags(d, only_highlight=False):
-    out = []
-    for t in d['tags']:
-        t = t if isinstance(t, dict) else {'text': t}
-        if only_highlight and not t.get('highlight'):
-            continue
-        cls = 'chip hw' if t.get('highlight') else 'chip'
-        out.append(f'<span class="{cls}">{esc(t["text"])}</span>')
-    return ''.join(out)
+def tags(d):
+    return ''.join(f'<span class="chip">{esc(t)}</span>' for t in d['tags'])
+
+
+def highlights(d):
+    hl = ''.join(f'<span class="chip hw">{esc(t)}</span>' for t in d.get('highlights') or [])
+    return f'<div class="chips hw-row">{hl}</div>' if hl else ''
 
 
 def times(d, key):
@@ -48,15 +46,13 @@ def content(d, kind):
             f'<div class="content"><div class="title">{t1}<br><span class="o">{t2}</span><br>{t3}</div>{sub}'
             f'<div class="tag">{esc(d["tagline_long"])}</div>'
             f'<div class="who"><div class="who-label">{esc(d["audience_label"])}</div>'
-            f'<div class="chips">{tags(d)}</div></div>'
+            f'<div class="chips">{tags(d)}</div></div>{highlights(d)}'
             f'<div class="when">{esc(d["date_long"])}{times(d, "time")}</div></div>'
         )
     gap = '<br>' if kind == 'square' else ' '
-    hl = tags(d, only_highlight=True)
-    hl = f'<div class="chips hw-row">{hl}</div>' if hl else ''
     return (
         f'<div class="content"><div class="title">{t1}{gap}<span class="o">{t2}</span><br>{t3}</div>{sub}'
-        f'<div class="tag">{esc(d["tagline_short"])}</div>{hl}'
+        f'<div class="tag">{esc(d["tagline_short"])}</div>{highlights(d)}'
         f'<div class="when">{esc(d["date_short"])}{times(d, "time_short")}</div></div>'
     )
 

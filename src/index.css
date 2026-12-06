@@ -684,7 +684,7 @@ html, body{
     font-size:14px !important;
   }
 }
-/* 2612 edits: hardware exchange tag + two sessions */
+/* 2612 edits: highlight tags + times, and room for them above the logos */
 .chip.hw{
   border-color:var(--orange);
   color:var(--orange) !important;
@@ -692,25 +692,80 @@ html, body{
 }
 .content .hw-row{
   margin-top:auto;
+  gap:12px;
 }
 .content .hw-row + .when{
-  margin-top:14px !important;
+  margin-top:16px !important;
+}
+.when .t{
+  margin-top:4px;
+}
+
+/* #1 square: smaller title buys room for tags + times */
+.sq .title{
+  font-size:150px !important;
+}
+.sq .sub{
+  margin-top:20px;
+}
+.sq .tag{
+  margin-top:16px;
 }
 .sq .chip{
-  font-size:20px !important;
-  padding:8px 18px;
+  font-size:19px !important;
+  padding:7px 16px;
+}
+.sq .when{
+  font-size:60px !important;
+  padding-bottom:34px;
+}
+.sq .when .t{
+  font-size:.7em;
+}
+
+/* #2 meetup */
+.mu .title{
+  font-size:100px !important;
+}
+.mu .sub{
+  font-size:36px !important;
+  margin-top:12px;
+}
+.mu .tag{
+  margin-top:10px;
 }
 .mu .chip{
-  font-size:16px !important;
-  padding:6px 14px;
+  font-size:15px !important;
+  padding:5px 12px;
 }
-.sq .when .t, .mu .when .t{
-  font-size:.7em;
-  margin-top:4px;
+.mu .hw-row{
+  gap:10px;
+}
+.mu .when{
+  font-size:40px !important;
+  padding-bottom:24px;
+}
+.mu .when .t{
+  font-size:.75em;
+}
+
+/* #3-5 posters */
+.po .title{
+  font-size:124px !important;
+}
+.po .who{
+  margin-top:26px;
+}
+.po .chip.hw{
+  font-size:16px !important;
+  padding:8px 16px;
+}
+.po .when{
+  font-size:56px !important;
+  padding-bottom:30px;
 }
 .po .when .t{
   font-size:.8em;
-  margin-top:2px;
 }
 .po.ink .chip.hw{
   border-color:var(--rust);
@@ -719,13 +774,4 @@ html, body{
 .po.bw .chip.hw{
   color:#000 !important;
   border-width:2.5px;
-}
-.sq .when{
-  padding-bottom:28px;
-}
-.sq .when .t{
-  font-size:.65em;
-}
-.mu .when{
-  padding-bottom:22px;
 }

@@ -9,7 +9,7 @@ subtitle: End of Year Gathering
 
 # tagline under the subtitle
 tagline_short: Open source, self-hosting and the people who make Melbourne's community tech happen.   # square, Meetup
-tagline_long: Celebrate a year of open source, self-hosting and community tech in Melbourne. Bring a friend, meet the people behind the projects.   # posters
+tagline_long: Celebrate a year of open source, self-hosting and community tech in Melbourne. Bring a friend or a piece of hardware to exchange, meet the people behind the projects, make new friends and walk away with more friends, memories and perhaps a piece of hardware!   # posters
 
 date_short: Wed 16 December 2026   # square, Meetup
 date_long: Wednesday 16 December   # posters
@@ -21,7 +21,7 @@ sessions:
   - {label: evening, time: 6pm to 8pm, time_short: 6 to 8pm}
 sessions_note: Both free.   # ends the "Date and time" copy box
 
-# posters show every tag; square and Meetup show only highlighted ones
+# audience tags: posters only, under the audience label
 audience_label: Everyone welcome, especially
 tags:
   - community organisers
@@ -29,10 +29,14 @@ tags:
   - open source users and contributors
   - home labing
   - the curious
-  - {text: + hardware exchange, highlight: true}
+
+# highlights: orange tags just above the date, on every card
+highlights:
+  - + hardware exchange
+  - + project participation
 
 # Event copy boxes, in order. "Date and time" is built from the fields above.
-copy_title: Event copy
+copy_title: "#6 · Event copy"
 copy:
   - label: Event title
     text: "Community Driven Technology: End of Year Gathering"
@@ -44,7 +48,7 @@ copy:
     text: |-
       Let's close out the year together.
 
-      Linux Victoria and Merri-bek Tech are teaming up for an end of year gathering for Melbourne's community driven technology scene. Open source, self-hosting, local and community-run services, and the people who keep it all going.
+      Linux Victoria (LUV) and Merri-bek Tech (MBT) are teaming up for an end of year gathering for Melbourne's community driven technology scene. Open source, self-hosting, local and community-run services, and the people who keep it all going.
 
       Come along if you:
       • contribute to open source or community projects
