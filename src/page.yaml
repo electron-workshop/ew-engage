@@ -24,11 +24,12 @@ sessions_note: Both free.   # ends the "Date and time" copy box
 # audience tags: posters only, under the audience label
 audience_label: Everyone welcome, especially
 tags:
-  - community organisers
+  - open source users
+  - contributors
+  - home-labbers
   - self-hosters
-  - open source users and contributors
-  - home labing
-  - the curious
+  - community organisers
+  - the curious & keen to learn
 
 # highlights: orange tags just above the date, on every card
 highlights:
