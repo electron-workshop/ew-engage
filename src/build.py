@@ -29,9 +29,13 @@ def tags(d):
     return ''.join(f'<span class="chip">{esc(t)}</span>' for t in d['tags'])
 
 
-def highlights(d):
+def highlights(d, labelled=False):
     hl = ''.join(f'<span class="chip hw">{esc(t)}</span>' for t in d.get('highlights') or [])
-    return f'<div class="chips hw-row">{hl}</div>' if hl else ''
+    if not hl:
+        return ''
+    label = d.get('highlights_label', 'Also happening')
+    head = f'<div class="who-label">{esc(label)}</div>' if labelled and label else ''
+    return f'<div class="hl">{head}<div class="chips hw-row">{hl}</div></div>'
 
 
 def times(d, key):
@@ -46,7 +50,7 @@ def content(d, kind):
             f'<div class="content"><div class="title">{t1}<br><span class="o">{t2}</span><br>{t3}</div>{sub}'
             f'<div class="tag">{esc(d["tagline_long"])}</div>'
             f'<div class="who"><div class="who-label">{esc(d["audience_label"])}</div>'
-            f'<div class="chips">{tags(d)}</div></div>{highlights(d)}'
+            f'<div class="chips">{tags(d)}</div></div>{highlights(d, labelled=True)}'
             f'<div class="when">{esc(d["date_long"])}{times(d, "time")}</div></div>'
         )
     gap = '<br>' if kind == 'square' else ' '

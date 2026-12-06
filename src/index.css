@@ -690,11 +690,13 @@ html, body{
   color:var(--orange) !important;
   font-weight:700;
 }
-.content .hw-row{
+.content .hl{
   margin-top:auto;
+}
+.content .hw-row{
   gap:12px;
 }
-.content .hw-row + .when{
+.content .hl + .when{
   margin-top:16px !important;
 }
 .when .t{
@@ -774,4 +776,19 @@ html, body{
 .po.bw .chip.hw{
   color:#000 !important;
   border-width:2.5px;
+}
+
+/* highlights get their own heading on the posters, apart from the audience tags */
+.po .hl{
+  padding-top:22px;
+}
+.po .hl .who-label{
+  font-size:19px !important;
+  margin-bottom:12px;
+}
+
+/* mesh: faint behind the text (left), full strength on the right */
+.mesh{
+  -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.18) 50%, #000 88%);
+  mask-image:linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.18) 50%, #000 88%);
 }
