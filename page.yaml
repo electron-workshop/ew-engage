@@ -1,0 +1,70 @@
+# Source for every line of text on the page. Edit here, then: ./run.sh preview
+# Builds index.html (paste into Mautic) and preview.html. Layout lives in
+# src/template.html and index.css. Plain text only: & < > are escaped for you.
+
+page_title: 2612 Community Tech EOY
+
+title: [Community, Driven, Technology]   # middle word is the orange one
+subtitle: End of Year Gathering
+
+# tagline under the subtitle
+tagline_short: Open source, self-hosting and the people who make Melbourne's community tech happen.   # square, Meetup
+tagline_long: Celebrate a year of open source, self-hosting and community tech in Melbourne. Bring a friend, meet the people behind the projects.   # posters
+
+date_short: Wed 16 December 2026   # square, Meetup
+date_long: Wednesday 16 December   # posters
+date_copy: Wednesday 16 December 2026   # "Date and time" copy box
+
+# one line each under the date; label is only used in the "Date and time" copy box
+sessions:
+  - {label: afternoon, time: 3pm to 5pm, time_short: 3 to 5pm}
+  - {label: evening, time: 6pm to 8pm, time_short: 6 to 8pm}
+sessions_note: Both free.   # ends the "Date and time" copy box
+
+# posters show every tag; square and Meetup show only highlighted ones
+audience_label: Everyone welcome, especially
+tags:
+  - contributors
+  - community organisers
+  - self-hosters
+  - open source users
+  - the curious
+  - {text: + hardware exchange, highlight: true}
+
+# Event copy boxes, in order. "Date and time" is built from the fields above.
+copy_title: Event copy
+copy:
+  - label: Event title
+    text: "Community Driven Technology: End of Year Gathering"
+  - label: Date and time
+    auto: date_time
+  - label: Short summary (one line)
+    text: "An end of year get-together for Melbourne's community driven tech crowd: open source, self-hosting and everyone in between."
+  - label: Description (Luma / Meetup)
+    text: |-
+      Let's close out the year together.
+
+      Linux Victoria and Merri-bek Tech are teaming up for an end of year gathering for Melbourne's community driven technology scene. Open source, self-hosting, local and community-run services, and the people who keep it all going.
+
+      Come along if you:
+      • contribute to open source or community projects
+      • organise a tech community or meetup
+      • run or use community driven tech, at home or for a group
+      • have dipped your toes in and want to meet the people doing it
+
+      No talks, no pitches. Just a relaxed afternoon and evening to mingle, swap stories from the year and meet the neighbouring communities.
+
+      Hardware exchange: bring the spare tech gathering dust at home, and take home something you can use.
+
+      Wednesday 16 December, two sessions: afternoon 3pm to 5pm and evening 6pm to 8pm. Both free, everyone welcome, come to either or both.
+
+      Presented by Linux Victoria and Merri-bek Tech, facilitated by Electron Workshop.
+  - label: Hosts line
+    text: Presented by Linux Victoria and Merri-bek Tech, facilitated by Electron Workshop.
+  - label: Social post
+    text: |-
+      Community Driven Technology: End of Year Gathering 🌅
+
+      Linux Victoria and Merri-bek Tech are wrapping up the year with a get-together for everyone in Melbourne's open source and self-hosting community. Contributors, organisers, users and the curious all welcome. Plus a hardware exchange: bring spare tech, take what you can use.
+
+      Wed 16 Dec: afternoon 3 to 5pm, evening 6 to 8pm. Both free.

@@ -368,11 +368,6 @@ section.asset{
   margin-top:auto;
   padding-bottom:36px;
 }
-.po .when small{
-  display:block;
-  font-size:38px;
-  margin-top:6px;
-}
 .po .logos{
   height:150px;
   padding:0 18px;
@@ -717,27 +712,13 @@ html, body{
   font-size:.8em;
   margin-top:2px;
 }
-.po .when small{
-  font-family:var(--body) !important;
-  font-size:20px;
-  font-weight:600;
-  letter-spacing:0;
-  color:var(--sky);
-  margin-top:8px;
-}
 .po.ink .chip.hw{
   border-color:var(--rust);
   color:var(--rust) !important;
 }
-.po.ink .when small{
-  color:#2f7fb3;
-}
 .po.bw .chip.hw{
   color:#000 !important;
   border-width:2.5px;
-}
-.po.bw .when small{
-  color:#000 !important;
 }
 .sq .when{
   padding-bottom:28px;

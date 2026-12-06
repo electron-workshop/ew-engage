@@ -7,22 +7,16 @@ help() {
   cat <<'EOF'
 Usage: ./run.sh <command>
 
-  preview   build preview.html (index.html + index.css) and open it
-  build     build preview.html only
+  preview   build from page.yaml, then open preview.html
+  build     build index.html + preview.html from page.yaml
   help      this list
 
-Edit index.html / index.css; paste them back into Mautic when done. See README.md.
+Edit page.yaml (text) and index.css (look); paste index.html + index.css into Mautic. See README.md.
 EOF
 }
 
 build() {
-  {
-    printf '<!doctype html>\n<html lang="en"><head><meta charset="UTF-8">\n'
-    printf '<link rel="stylesheet" href="index.css">\n</head>\n'
-    cat index.html
-    printf '\n</html>\n'
-  } > preview.html
-  echo "built preview.html"
+  python3 -I src/build.py
 }
 
 case "${1:-help}" in
