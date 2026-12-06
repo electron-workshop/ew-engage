@@ -778,13 +778,9 @@ html, body{
   border-width:2.5px;
 }
 
-/* highlights get their own heading on the posters, apart from the audience tags */
+/* posters: highlights sit under the tagline, above the audience tags */
 .po .hl{
-  padding-top:22px;
-}
-.po .hl .who-label{
-  font-size:19px !important;
-  margin-bottom:12px;
+  margin-top:22px;
 }
 
 /* mesh: faint behind the text (left), full strength on the right */
