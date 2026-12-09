@@ -799,3 +799,101 @@ html, body{
 .po .who + .when{
   padding-top:22px;
 }
+
+/* venue under the date: name stands out, address under it */
+.when .where{
+  margin-top:14px;
+}
+.when .where .venue{
+  font-family:var(--body) !important;
+  font-weight:700 !important;
+  letter-spacing:-.005em;
+  line-height:1.2 !important;
+  color:#fff !important;
+}
+.when .where .addr{
+  font-family:var(--body) !important;
+  font-weight:400 !important;
+  letter-spacing:0;
+  line-height:1.3 !important;
+  color:var(--sky) !important;
+  margin-top:3px;
+}
+.sq .when .where .venue{ font-size:30px !important; }
+.sq .when .where .addr{ font-size:24px !important; }
+.mu .when .where{ margin-top:10px; }
+.mu .when .where .venue{ font-size:21px !important; }
+.mu .when .where .addr{ font-size:17px !important; margin-top:1px; }
+.po .when .where .venue{ font-size:23px !important; }
+.po .when .where .addr{ font-size:19px !important; }
+
+/* posters: date and venue on the left, RSVP QR code on the right */
+.po .foot{
+  margin-top:auto;
+  padding-bottom:30px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:22px;
+}
+.po .who + .foot{
+  padding-top:22px;
+}
+.po .foot .when{
+  margin-top:0;
+  padding:0;
+  min-width:0;
+}
+.po .qr-box{
+  flex:none;
+  width:150px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.qr img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.qr-label{
+  font-family:var(--mono) !important;
+  font-size:12px !important;
+  text-align:center;
+  color:rgba(255,255,255,.75) !important;
+}
+.po.ink .when .where .venue{ color:var(--navy) !important; }
+.po.ink .when .where .addr{ color:#2f7fb3 !important; }
+.po.ink .qr img{ box-shadow:0 0 0 2px #e6e3dd; border-radius:9%; }
+.po.ink .qr-label{ color:#6b7480 !important; }
+.po.bw .when .where .venue{ color:#000 !important; font-weight:700 !important; }
+.po.bw .when .where .addr{ color:#222 !important; }
+.po.bw .qr img{ filter:grayscale(1) contrast(1.4); box-shadow:0 0 0 2px #000; border-radius:9%; }
+.po.bw .qr-label{ color:#444 !important; }
+
+/* tags: solid white so they read over the sun and mesh */
+.chip{
+  background:#fff;
+  border-color:#fff;
+  color:var(--navy) !important;
+}
+.chip.hw{
+  background:#fff;
+  border-color:var(--orange);
+  color:var(--rust) !important;
+}
+.po.ink .chip{
+  background:#fff;
+  border-color:#9fcbe8;
+  color:#2f7fb3 !important;
+}
+.po.ink .chip.hw{
+  background:#fff;
+  border-color:var(--rust);
+  color:var(--rust) !important;
+}
+.po.bw .chip, .po.bw .chip.hw{
+  background:#fff;
+  border-color:#000;
+  color:#000 !important;
+}

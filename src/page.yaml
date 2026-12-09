@@ -21,6 +21,20 @@ sessions:
   - {label: evening, time: 6pm to 8pm, time_short: 6 to 8pm}
 sessions_note: Both free.   # ends the "Date and time" copy box
 
+# venue: name stands out on every card, address under it (posters also get the QR code)
+venue: Kathleen Syme Library and Community Centre
+address: 251 Faraday St, Carlton VIC 3053
+
+# RSVP short link (redirects to Luma); the QR code on the posters is src/qr-eoy-gtg-26.svg
+rsvp_url: https://electronworkshop.com.au/goto/eoy-gtg-26
+qr_label: Scan to RSVP
+
+# copy boxes can use {when}: date, times and venue as emoji lines
+when_emoji: |-
+  📅 Wednesday 16th December
+  ⏰ Afternoon 3pm to 5pm, evening 6pm to 8pm
+  📍 Kathleen Syme Library and Community Centre, 251 Faraday St, Carlton VIC 3053
+
 # audience tags: posters only, under the audience label
 audience_label: Everyone welcome, especially
 tags:
@@ -43,6 +57,10 @@ copy:
     text: "Community Driven Technology: End of Year Gathering"
   - label: Date and time
     auto: date_time
+  - label: Location
+    text: Kathleen Syme Library and Community Centre, 251 Faraday St, Carlton VIC 3053
+  - label: RSVP short link (same as the QR code)
+    text: https://electronworkshop.com.au/goto/eoy-gtg-26
   - label: Short summary (one line)
     text: "An end of year get-together for Melbourne's community driven tech crowd: open source, self-hosting and everyone in between."
   - label: Description (Luma / Meetup)
@@ -61,7 +79,9 @@ copy:
 
       Hardware exchange: bring the spare tech gathering dust at home, and take home something you can use.
 
-      Wednesday 16 December, two sessions: afternoon 3pm to 5pm and evening 6pm to 8pm. Both free, everyone welcome, come to either or both.
+      Two free sessions, everyone welcome, come to either or both.
+
+      {when}
 
       Presented by Linux Victoria and Merri-bek Tech, facilitated by Electron Workshop.
   - label: Hosts line
@@ -72,4 +92,8 @@ copy:
 
       Linux Victoria and Merri-bek Tech are wrapping up the year with a get-together for everyone in Melbourne's open source and self-hosting community. Contributors, organisers, users and the curious all welcome. Plus a hardware exchange: bring spare tech, take what you can use.
 
-      Wed 16 Dec: afternoon 3 to 5pm, evening 6 to 8pm. Both free.
+      Both sessions free.
+
+      {when}
+
+      🎟️ RSVP: https://electronworkshop.com.au/goto/eoy-gtg-26

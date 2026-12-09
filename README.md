@@ -8,26 +8,32 @@ three A4 posters (full colour, ink friendly, black and white).
 
 ## Executive summary
 
-As at 2026-12-06:
+As at 2026-12-09:
 
 1. **What:** local working copy of the Mautic page, so it can be edited here and pasted back.
-2. **Where it stands:** text comes from `src/page.yaml`, built into `_build/index.html`; two free sessions and a hardware exchange tag added, not yet pasted back into Mautic.
-3. **Next action:** human pastes `_build/index.html` into Mautic page 22 and checks the public URL.
-4. **Risk:** Mautic may rewrite markup on re-import; check the page there after pasting back.
+2. **Where it stands:** two free sessions, hardware exchange, venue (Kathleen Syme Library and Community Centre, 251 Faraday St, Carlton VIC 3053) and an RSVP QR code on the posters. Not yet pasted into Mautic: the live page still shows one 6 to 8pm session.
+3. **Next action:** paste `_build/index.html` and `_build/footer.html` into Mautic page 22 (see Workflow) and check the public URL on laptop and phone.
+4. **Risk:** the QR code points at https://electronworkshop.com.au/goto/eoy-gtg-26, which must redirect to Luma before posters go out.
 
 ## Workflow
 
-This repo is local, for us. Everything we edit is in `src/`; the one output is
-`_build/index.html` (gitignored), a complete page with the CSS inlined.
+Everything we edit is in `src/`. The build writes three files to `_build/` (gitignored):
+`index.html` (the page, CSS inlined, no script), `footer.html` (the script, from
+`src/footer.js`) and `preview.html` (both together, for looking at locally).
+
+The build needs PyYAML. On a Mac without it: `python3 -m venv .venv && .venv/bin/pip install pyyaml`
+(`run.sh` uses `.venv` when it's there).
 
 1. Edit **`src/page.yaml`**: every line of text (title, taglines, date, session times,
-   tags, event copy). Look: `src/index.css`. Markup, logos and the page script:
-   `src/template.html` (rarely needed). `src/build.py` puts them together.
-2. `./run.sh open` builds `_build/index.html` and opens it. `./run.sh build` builds only.
+   tags, venue, RSVP link, event copy). Look: `src/index.css`. Markup and logos:
+   `src/template.html` (rarely needed). Page script: `src/footer.js`. RSVP QR code:
+   `src/qr-eoy-gtg-26.svg`. `src/build.py` puts them together.
+2. `./run.sh open` builds and opens `_build/preview.html`. `./run.sh build` builds only.
 3. When good enough, paste `_build/index.html` into page 22's code editor in Mautic. The
    builder (GrapesJS) should lift the `<style>` block into the page CSS; if it doesn't,
-   paste the contents of `src/index.css` into its CSS box instead. Keep the `<script>` at
-   the end: it draws the logos and mesh, fills the ink/BW posters, scales the cards and
-   adds the Save/Copy buttons. Then check the public URL still shows those.
+   paste the contents of `src/index.css` into its CSS box instead. Mautic keeps scripts
+   apart: paste `_build/footer.html` into the page's "Script inside Footer" box. The
+   script fits the text, scales the cards and adds the Save/Copy buttons. Save, then
+   check the public URL still shows those.
 4. Mautic's own export drops the script; if a fresh copy is ever pulled, take it from the
    public URL and re-derive `src/template.html` from it.
