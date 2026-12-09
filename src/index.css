@@ -897,3 +897,15 @@ html, body{
   border-color:#000;
   color:#000 !important;
 }
+
+/* dark cards (square, Meetup, full colour poster): tags stay dark */
+.sq .chip.hw, .mu .chip.hw, .po:not(.ink):not(.bw) .chip.hw{
+  background:var(--navy-d);
+  border-color:var(--orange);
+  color:var(--orange) !important;
+}
+.po:not(.ink):not(.bw) .chip:not(.hw){
+  background:var(--navy-d);
+  border-color:rgba(137,194,229,.45);
+  color:var(--sky) !important;
+}
