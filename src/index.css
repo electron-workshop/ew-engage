@@ -909,3 +909,164 @@ html, body{
   border-color:rgba(137,194,229,.45);
   color:var(--sky) !important;
 }
+
+/* Computerbank Victoria: dots sit on a small white tile so the blue reads on dark cards */
+.cbv{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.3em;
+  white-space:nowrap;
+}
+.cbv-dots{
+  display:block;
+  height:1.15em;
+  width:auto;
+  box-sizing:content-box;
+  padding:.16em .2em;
+  background:#fff;
+  border-radius:.22em;
+}
+.cbv-t{
+  font-family:'Bricolage Grotesque', 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  font-weight:800 !important;
+  letter-spacing:-.02em;
+  line-height:1 !important;
+  color:#fff !important;
+}
+.sq .cbv{ font-size:32px; }
+.mu .cbv{ font-size:24px; }
+.po .cbv{ font-size:21px; }
+.po.ink .cbv-t{ color:#1d2a35 !important; }
+.po.ink .cbv-dots{ padding:0; }
+.po.bw .cbv-t{ color:#000 !important; }
+.po.bw .cbv-dots{ padding:0; filter:grayscale(1) contrast(1.6); }
+
+/* logo strip: partners in a two-row grid on the left, Electron Workshop on the right */
+.logos.grid{
+  align-items:stretch;
+}
+.logos.grid .partners{
+  flex:1 1 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+}
+.logos.grid .partners .cell{
+  flex-direction:row;
+  border-left:0;
+}
+.logos.grid .partners .cell:nth-child(even){
+  border-left:1px solid rgba(255,255,255,.08);
+}
+.logos.grid .partners .cell:nth-child(n+3){
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.logos.grid .ew-cell{
+  flex:0 0 28%;
+  border-left:1px solid rgba(255,255,255,.08);
+}
+.po.ink .logos.grid .partners .cell, .po.ink .logos.grid .ew-cell{ border-color:#e6e3dd; }
+.po.bw .logos.grid .partners .cell, .po.bw .logos.grid .ew-cell{ border-color:#bbb; }
+
+/* Cross Functional Product Builders: icon and two-line wordmark */
+.xfn{
+  display:flex;
+  align-items:center;
+  gap:.45em;
+}
+.xfn img.xf{
+  height:3.4em;
+  width:auto;
+}
+.xfn-t{
+  font-family:var(--body) !important;
+  font-weight:700 !important;
+  text-transform:uppercase;
+  letter-spacing:.01em;
+  line-height:1.05 !important;
+  color:#F59D0B !important;
+  white-space:nowrap;
+}
+.po.bw .xfn img.xf{ filter:grayscale(1) contrast(1.3); }
+.po.bw .xfn-t{ color:#000 !important; }
+.logos.grid .cbv{
+  flex-direction:row;
+  gap:.35em;
+}
+.logos.grid .cbv-dots{ height:.9em; }
+
+/* sizes per card: square (strip 190px), Meetup (128px), posters (150px) */
+.sq .logos.grid .partners img.lv{ height:52px; }
+.sq .logos.grid .mbt{ font-size:32px !important; }
+.sq .logos.grid .cbv{ font-size:28px; }
+.sq .logos.grid .xfn{ font-size:16px; }
+.sq .logos.grid img.ew{ height:96px; }
+.mu .logos.grid .partners img.lv{ height:36px; }
+.mu .logos.grid .mbt{ font-size:23px !important; }
+.mu .logos.grid .cbv{ font-size:20px; }
+.mu .logos.grid .xfn{ font-size:11.5px; }
+.mu .logos.grid img.ew{ height:68px; }
+.po .logos.grid{ padding:0 10px; }
+.po .logos.grid .partners img.lv{ height:40px; }
+.po .logos.grid .mbt{ font-size:24px !important; }
+.po .logos.grid .cbv{ font-size:21px; }
+.po .logos.grid .xfn{ font-size:12.5px; }
+.po .logos.grid img.ew{ height:76px; }
+
+/* LUV next to Linux Victoria (its colours are set per card in build.py) */
+.logos .cell .luv{
+  display:block;
+  width:auto;
+  margin-left:.55em;
+}
+.sq .logos.grid .luv{ height:40px; }
+.mu .logos.grid .luv{ height:27px; }
+.po .logos.grid .luv{ height:31px; }
+
+/* A4 landscape: the poster twice at A5 (794 x 1123 scaled by 1/sqrt 2 is exactly A5) */
+.a4x2{
+  width:1123px;
+  height:794px;
+  display:flex;
+  background:#fff;
+}
+.a4x2 .half{
+  position:relative;
+  width:561.5px;
+  height:794px;
+  overflow:hidden;
+  flex:none;
+}
+.a4x2 .half > .card{
+  position:absolute;
+  top:0;
+  left:0;
+  transform:scale(.70711);
+  transform-origin:0 0;
+}
+.a4x2 .cut{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:561px;
+  border-left:1px dashed rgba(128,128,128,.6);
+  z-index:5;
+}
+.frame:has(.a4x2){
+  max-width:1123px;
+}
+
+/* two partners (the Mautic version): one row, logos at full size */
+.logos.grid .partners.one-row{
+  grid-template-rows:1fr;
+}
+.sq .logos.grid .one-row img.lv{ height:64px; }
+.sq .logos.grid .one-row .luv{ height:48px; }
+.sq .logos.grid .one-row .mbt{ font-size:44px !important; }
+.mu .logos.grid .one-row img.lv{ height:46px; }
+.mu .logos.grid .one-row .luv{ height:35px; }
+.mu .logos.grid .one-row .mbt{ font-size:32px !important; }
+.po .logos.grid .one-row img.lv{ height:46px; }
+.po .logos.grid .one-row .luv{ height:35px; }
+.po .logos.grid .one-row .mbt{ font-size:30px !important; }

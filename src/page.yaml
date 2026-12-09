@@ -25,6 +25,12 @@ sessions_note: Both free.   # ends the "Date and time" copy box
 venue: Kathleen Syme Library and Community Centre
 address: 251 Faraday St, Carlton VIC 3053
 
+# partner logos on the left of the logo strip, two rows (top left, top right, bottom left, bottom right) (Electron Workshop
+# stays on the right). Known: linuxvictoria, xfunction, computerbank, merribektech
+partners: [linuxvictoria, merribektech, computerbank, xfunction]   # linuxvictoria includes LUV
+# the version for the Mautic page (_build/mautic/): two partners make a single row
+partners_mautic: [linuxvictoria, merribektech]
+
 # RSVP short link (redirects to Luma); the QR code on the posters is src/qr-eoy-gtg-26.svg
 rsvp_url: https://electronworkshop.com.au/goto/eoy-gtg-26
 qr_label: Scan to RSVP
@@ -51,7 +57,7 @@ highlights:
   - + project participation
 
 # Event copy boxes, in order. "Date and time" is built from the fields above.
-copy_title: "#6 · Event copy"
+copy_title: "#9 · Event copy"
 copy:
   - label: Event title
     text: "Community Driven Technology: End of Year Gathering"

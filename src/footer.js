@@ -14,7 +14,7 @@
     htmlToImage: 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.13/dist/html-to-image.js',
     jspdf: 'https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js',
   };
-  const FONTS = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap';
+  const FONTS = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap';
   const FILE_PREFIX = 'community-tech-eoy-2026-';
   const PRERENDER = /[?&]prerender\b/.test(location.search);
 
@@ -176,6 +176,7 @@
 
   // page size for print and PDF: A4 for posters, the image's own size otherwise
   function pageSize(card) {
+    if (card.dataset.pdf === 'a4l') return { css: '297mm 210mm', w: '297mm', h: '210mm' };
     return card.dataset.pdf === 'a4'
       ? { css: '210mm 297mm', w: '210mm', h: '297mm' }
       : { css: `${card.offsetWidth}px ${card.offsetHeight}px`, w: card.offsetWidth + 'px', h: card.offsetHeight + 'px' };
@@ -207,7 +208,9 @@
         const [dataUrl] = await Promise.all([render(card, 'jpeg'), loadScript(LIBS.jspdf)]);
         const { jsPDF } = window.jspdf;
         const w = card.offsetWidth, h = card.offsetHeight;
-        const doc = card.dataset.pdf === 'a4'
+        const doc = card.dataset.pdf === 'a4l'
+          ? new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' })
+          : card.dataset.pdf === 'a4'
           ? new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
           : new jsPDF({ orientation: w > h ? 'landscape' : 'portrait', unit: 'px', format: [w, h], hotfixes: ['px_scaling'] });
         doc.addImage(dataUrl, 'JPEG', 0, 0, doc.internal.pageSize.getWidth(), doc.internal.pageSize.getHeight());
