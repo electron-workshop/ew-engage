@@ -26,8 +26,9 @@ venue: Kathleen Syme Library and Community Centre
 address: 251 Faraday St, Carlton VIC 3053
 
 # partner logos on the left of the logo strip, two rows (top left, top right, bottom left, bottom right) (Electron Workshop
-# stays on the right). Known: linuxvictoria, xfunction, computerbank, merribektech
-partners: [linuxvictoria, merribektech, computerbank, xfunction]   # linuxvictoria includes LUV
+# stays on the right). Known: linuxvictoria, xfunction, computerbank, merribektech, mtg.
+# Five partners: two on the top row, three on the bottom.
+partners: [linuxvictoria, merribektech, computerbank, xfunction, mtg]   # linuxvictoria includes LUV
 # the version for the Mautic page (_build/mautic/): two partners make a single row
 partners_mautic: [linuxvictoria, merribektech]
 

@@ -1070,3 +1070,50 @@ html, body{
 .po .logos.grid .one-row img.lv{ height:46px; }
 .po .logos.grid .one-row .luv{ height:35px; }
 .po .logos.grid .one-row .mbt{ font-size:30px !important; }
+
+/* five partners: two on the top row, three on the bottom (Electron Workshop stays alone on the right) */
+.logos.grid .partners.five{
+  grid-template-columns:repeat(6, 1fr);
+}
+.logos.grid .partners.five .cell:nth-child(-n+2){ grid-column:span 3; }
+.logos.grid .partners.five .cell:nth-child(n+3){ grid-column:span 2; }
+.logos.grid .partners.five .cell:nth-child(even){ border-left:0; }
+.logos.grid .partners.five .cell:nth-child(2),
+.logos.grid .partners.five .cell:nth-child(4),
+.logos.grid .partners.five .cell:nth-child(5){
+  border-left:1px solid rgba(255,255,255,.08);
+}
+.po.ink .logos.grid .partners.five .cell, .po.bw .logos.grid .partners.five .cell{ border-color:#e6e3dd; }
+.po.bw .logos.grid .partners.five .cell{ border-color:#bbb; }
+.logos .cell img.mtg{ display:block; width:auto; }
+.po.bw .logos .cell img.mtg{ filter:grayscale(1) contrast(1.3); }
+.sq .logos.grid .five img.mtg{ height:44px; }
+.mu .logos.grid .five img.mtg{ height:30px; }
+.po .logos.grid .five img.mtg{ height:33px; }
+/* bottom row has three: a little smaller so they fit */
+.sq .logos.grid .five .cbv{ font-size:24px; }
+.sq .logos.grid .five .xfn{ font-size:14px; }
+.mu .logos.grid .five .cbv{ font-size:17px; }
+.mu .logos.grid .five .xfn{ font-size:10.5px; }
+.po .logos.grid .five .cbv{ font-size:17px; }
+.po .logos.grid .five .xfn{ font-size:10.5px; }
+
+/* tighter Electron Workshop column (less space right of the logo), more room for the partners */
+.logos.grid .ew-cell{ flex:0 0 23%; }
+.sq .logos.grid{ padding-right:12px; }
+.mu .logos.grid{ padding-right:10px; }
+.po .logos.grid{ padding-right:6px; }
+.sq .logos.grid .five img.mtg{ height:54px; }
+.mu .logos.grid .five img.mtg{ height:37px; }
+.po .logos.grid .five img.mtg{ height:41px; }
+
+/* A4 landscape sheets on white paper (print friendly, black and white; the colour one is left as
+   is): the printer's white edge is the margin on the outer sides, so the left A5
+   has (almost) no left padding; everything else keeps its padding */
+.a4x2 .half:first-child .po:is(.ink, .bw) .content{ padding-left:6px; }
+.a4x2 .half:first-child .po:is(.ink, .bw) .logos.grid{ padding-left:0; }
+/* Electron Workshop on the A5s: room on its left on both; on its right only on the left A5 (by the
+   cut line), none on the right A5 (the paper edge) */
+.a4x2 .po:is(.ink, .bw) .logos.grid .ew-cell{ padding-left:16px; }
+.a4x2 .half:first-child .po:is(.ink, .bw) .logos.grid{ padding-right:26px; }
+.a4x2 .half:last-child .po:is(.ink, .bw) .logos.grid{ padding-right:0; }

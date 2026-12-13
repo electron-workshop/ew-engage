@@ -101,13 +101,15 @@ def logo_strips(out, d):
     def grid(m):
         lv = m.group(1)[:-len('</div>')] + LUV + '</div>'
         cells = {'linuxvictoria': lv, 'merribektech': m.group(2),
-                 'xfunction': xf, 'computerbank': COMPUTERBANK}
+                 'xfunction': xf, 'computerbank': COMPUTERBANK,
+                 # src is filled in per card by colour_logos (light text on dark cards)
+                 'mtg': '<div class="cell"><img class="mtg" src="{MTG}" alt="Melbourne Tech Guilds"></div>'}
         unknown = [p for p in order if p not in cells]
         if unknown:
             sys.exit(f'src/page.yaml: unknown partners {", ".join(unknown)}')
         ew = m.group(3).replace('class="cell"', 'class="cell ew-cell"', 1)
         left = ''.join(cells[p] for p in order)
-        rows = ' one-row' if len(order) <= 2 else ''
+        rows = ' one-row' if len(order) <= 2 else ' five' if len(order) == 5 else ''
         return f'<div class="logos grid"><div class="partners{rows}">{left}</div>{ew}</div>'
 
     out, n = ROW.subn(grid, out)
@@ -125,16 +127,25 @@ LUV_COLOURS = {
 }
 
 
-def colour_luv(out):
+# Melbourne Tech Guilds: the dark-card version has its grey tagline and web address lightened
+MTG = {'dark': 'src/logos/mtg-dark.png', 'ink': 'src/logos/mtg-light.png', 'bw': 'src/logos/mtg-light.png'}
+
+
+def colour_logos(out):
+    """Per-card logo colours: LUV fills, and which Melbourne Tech Guilds image."""
+    mtg = {t: data_uri(p, 'image/png') for t, p in MTG.items()}
     parts, pos = [], 0
-    for m in re.finditer(r'<svg class="luv".*?</svg>', out, re.S):
+    for m in re.finditer(r'<svg class="luv".*?</svg>|<img class="mtg" src="\{MTG\}"', out, re.S):
         card = out.rfind('class="card ', 0, m.start())
         cls = out[card:out.find('"', card + 7)]
         theme = 'bw' if ' bw' in cls else 'ink' if ' ink' in cls else 'dark'
-        svg = m.group()
-        for k, v in LUV_COLOURS[theme].items():
-            svg = svg.replace('{' + k + '}', v)
-        parts += [out[pos:m.start()], svg]
+        piece = m.group()
+        if piece.startswith('<img'):
+            piece = piece.replace('{MTG}', mtg[theme])
+        else:
+            for k, v in LUV_COLOURS[theme].items():
+                piece = piece.replace('{' + k + '}', v)
+        parts += [out[pos:m.start()], piece]
         pos = m.end()
     return ''.join(parts) + out[pos:]
 
@@ -198,7 +209,7 @@ def build(d, partners_key, out_dir):
     out = re.sub(r'{{(\w+)}}', lambda m: values[m.group(1)], tpl)
     if d.get(partners_key):
         out = logo_strips(out, {**d, 'partners': d[partners_key]})
-    out = colour_luv(a5_sheets(out, 6))
+    out = colour_logos(a5_sheets(out, 6))
     css = (ROOT / 'src' / 'index.css').read_text()
     js = (ROOT / 'src' / 'footer.js').read_text()
     out_dir.mkdir(parents=True, exist_ok=True)
