@@ -1,0 +1,206 @@
+<mjml>
+  <mj-head>
+    <mj-title>End of Year Gathering, Wednesday 16 December</mj-title>
+    <mj-preview>Two free sessions at Kathleen Syme Library, Carlton: 3pm to 5pm and 6pm to 8pm. Hardware exchange too.</mj-preview>
+    <mj-raw><link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet" type="text/css"/></mj-raw>
+    <mj-attributes>
+      <mj-all font-family="Ubuntu, Arial, sans-serif"></mj-all>
+    </mj-attributes>
+    <!--
+      Same style as the Linux Town Hall emails (Mautic email 65).
+      Every editable text block has a wrap-* class that pins font, size, colour and
+      weight with !important, plus a "*" rule so tags Mautic's editor adds inherit them.
+      Borders, dividers and the button sit outside mj-text so the editor can't touch them.
+    -->
+    <mj-style>
+      .wrap-h1, .wrap-h1 * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 22px !important; line-height: 1.25 !important;
+        color: #1c1c1c !important; font-weight: 700 !important;
+      }
+      .wrap-intro, .wrap-intro * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 15px !important; line-height: 1.65 !important;
+        color: #3a3a3a !important; font-weight: 400 !important;
+      }
+      .wrap-card-date, .wrap-card-date * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 19px !important; line-height: 1.2 !important;
+        color: #1c1c1c !important; font-weight: 700 !important;
+      }
+      .wrap-card-time, .wrap-card-time * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 15px !important; line-height: 1.65 !important;
+        color: #753f98 !important; font-weight: 500 !important;
+      }
+      .wrap-card-body, .wrap-card-body * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 14px !important; line-height: 1.65 !important;
+        color: #3a3a3a !important; font-weight: 400 !important;
+      }
+      .wrap-venue, .wrap-venue * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 16px !important; line-height: 1.4 !important;
+        color: #1c1c1c !important; font-weight: 700 !important;
+      }
+      .wrap-mini-title, .wrap-mini-title * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 17px !important; line-height: 1.65 !important;
+        color: #1c1c1c !important; font-weight: 700 !important;
+      }
+      .wrap-caption, .wrap-caption * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 13px !important; line-height: 1.65 !important;
+        color: #888888 !important; font-weight: 400 !important;
+      }
+      .wrap-signoff, .wrap-signoff * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 15px !important; line-height: 1.65 !important;
+        color: #3a3a3a !important; font-weight: 400 !important;
+      }
+      .wrap-footer-link, .wrap-footer-link * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 13px !important; line-height: 1.65 !important;
+        color: #b89fd4 !important; font-weight: 400 !important;
+      }
+      .wrap-footer-note, .wrap-footer-note * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 12px !important; line-height: 1.65 !important;
+        color: rgba(255,255,255,0.5) !important; font-weight: 400 !important;
+      }
+      .wrap-footer-fine, .wrap-footer-fine * {
+        font-family: 'Ubuntu', Arial, sans-serif !important;
+        font-size: 12px !important; line-height: 1.65 !important;
+        color: rgba(255,255,255,0.35) !important; font-weight: 400 !important;
+      }
+      .wrap-card-body a, .wrap-intro a, .wrap-caption a { color: #753f98 !important; }
+      .wrap-footer-link a, .wrap-footer-note a { color: #b89fd4 !important; }
+    </mj-style>
+  </mj-head>
+
+  <mj-body background-color="#f0ecf5">
+    <!-- top spacer -->
+    <mj-section background-color="#f0ecf5" padding="16px 0 0"></mj-section>
+
+    <!-- EVENT ARTWORK (the Meetup image from the event page) -->
+    <mj-section background-color="#ffffff" padding="24px 36px 0" border-radius="10px 10px 0 0">
+      <mj-column>
+        <mj-image src="https://engage.electronworkshop.com.au/media/images/5b1292e507b3eba97a7bfd78af30074a.jpg" alt="Community Driven Technology: End of Year Gathering, Wednesday 16 December 2026, 3 to 5pm and 6 to 8pm, Kathleen Syme Library and Community Centre, Carlton" width="528px" border-radius="8px" href="https://luma.com/fwzkd78c?utm_source=luv-email"></mj-image>
+      </mj-column>
+    </mj-section>
+
+    <!-- INTRO -->
+    <mj-section background-color="#ffffff" padding="24px 36px 24px">
+      <mj-column>
+        <mj-text css-class="wrap-h1" padding="0 0 16px">
+          Let's close out the year together
+        </mj-text>
+        <mj-text css-class="wrap-intro">
+          <p style="margin:0 0 14px;">Linux Victoria and <a href="https://www.merri-bek.tech/">Merri-bek Tech</a> are teaming up for an end of year gathering for Melbourne's community driven technology scene: open source, self-hosting, local and community-run services, and the people who keep it all going.</p>
+          <p style="margin:0;">No talks, no pitches. Just a relaxed afternoon and evening to mingle, swap stories from the year and meet the neighbouring communities. There are two free sessions, so come to either or both.</p>
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- EVENT CARD -->
+    <mj-section background-color="#ffffff" padding="0 36px 32px">
+      <mj-column background-color="#faf8fd" border="2px solid #d8ccea" border-radius="8px" padding="22px 24px">
+        <mj-text css-class="wrap-card-date" padding="0 0 4px">
+          📅 Wednesday 16th December
+        </mj-text>
+        <mj-text css-class="wrap-card-time" padding="0 0 18px">
+          ⏰ Afternoon 3pm to 5pm, evening 6pm to 8pm
+        </mj-text>
+        <mj-divider border-width="1px" border-color="#e0d6ee" padding="0 0 18px"></mj-divider>
+        <mj-text css-class="wrap-venue" padding="0 0 2px">
+          📍 Kathleen Syme Library and Community Centre
+        </mj-text>
+        <mj-text css-class="wrap-card-body" padding="0">
+          <a href="https://maps.app.goo.gl/FhSaC53ERfJYRaBC7">251 Faraday St, Carlton VIC 3053</a>
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- HARDWARE EXCHANGE -->
+    <mj-section background-color="#ffffff" padding="0 36px 16px">
+      <mj-column background-color="#faf8fd" border="1px solid #e0d6ee" border-radius="8px" padding="18px">
+        <mj-text css-class="wrap-mini-title" padding="0 0 6px">
+          🔧 Hardware exchange
+        </mj-text>
+        <mj-text css-class="wrap-card-body">
+          Bring the spare tech gathering dust at home, and take home something you can use.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- PROJECT PARTICIPATION -->
+    <mj-section background-color="#ffffff" padding="0 36px 16px">
+      <mj-column background-color="#faf8fd" border="1px solid #e0d6ee" border-radius="8px" padding="18px">
+        <mj-text css-class="wrap-mini-title" padding="0 0 6px">
+          🤝 Project participation
+        </mj-text>
+        <mj-text css-class="wrap-card-body">
+          Meet the people behind local open source and community projects, and find one to join in the new year.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- WHO IT'S FOR -->
+    <mj-section background-color="#ffffff" padding="16px 36px 8px">
+      <mj-column>
+        <mj-text css-class="wrap-mini-title" padding="0 0 6px">
+          Come along if you
+        </mj-text>
+        <mj-text css-class="wrap-intro" padding="0">
+          • contribute to open source or community projects<br/>
+          • organise a tech community or meetup<br/>
+          • run or use community driven tech, at home or for a group<br/>
+          • have dipped your toes in and want to meet the people doing it
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- CTA -->
+    <mj-section background-color="#ffffff" padding="24px 36px 36px">
+      <mj-column>
+        <mj-button background-color="#753f98" color="#ffffff" font-family="Ubuntu, Arial, sans-serif" font-size="14px" font-weight="700" border-radius="6px" padding="0" inner-padding="13px 28px" href="https://luma.com/fwzkd78c?utm_source=luv-email" align="left">
+          RSVP on Luma
+        </mj-button>
+        <mj-text css-class="wrap-caption" padding="12px 0 0">
+          Free, everyone welcome. RSVP helps us know numbers, or <a href="https://lu.ma/linux-victoria">subscribe to the calendar</a> for every event.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- SIGN-OFF -->
+    <mj-section background-color="#ffffff" padding="0 36px 36px">
+      <mj-column>
+        <mj-divider border-width="1px" border-color="#ede6f5" padding="0 0 24px"></mj-divider>
+        <mj-text css-class="wrap-signoff">
+          See you on the 16th.<br/><br/>Sophie, LUV Treasurer, on behalf of the team<br/>
+          Presented by Linux Victoria and Merri-bek Tech, facilitated by Electron Workshop.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- FOOTER -->
+    <mj-section background-color="#1e1a2e" padding="24px 36px" border-radius="0 0 10px 10px">
+      <mj-column>
+        <mj-text css-class="wrap-footer-link" align="center" padding="0 0 8px">
+          <a href="https://linuxvictoria.org">linuxvictoria.org</a>
+        </mj-text>
+        <mj-text css-class="wrap-footer-note" align="center" padding="0 0 8px">
+          Questions? <a href="mailto:team@linuxvictoria.org">team@linuxvictoria.org</a>
+        </mj-text>
+        <mj-text css-class="wrap-footer-fine" align="center">
+          {unsubscribe_text}
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- bottom spacer -->
+    <mj-section background-color="#f0ecf5" padding="16px 0">
+      <mj-column><mj-text font-size="1px" color="#f0ecf5"> </mj-text></mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

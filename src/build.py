@@ -116,16 +116,6 @@ def logo_strips(out, d):
     return out
 
 
-def card_at(html_, start):
-    """The whole <div ...>...</div> element starting at index start."""
-    depth, i = 0, start
-    for m in re.finditer(r'<div\b|</div>', html_[start:]):
-        depth += 1 if m.group() == '<div' else -1
-        if depth == 0:
-            return html_[start:start + m.end()]
-    sys.exit('template: unbalanced <div> in a poster')
-
-
 # LUV colours per card, written into the SVG itself: Print / Save PNG copy the page through
 # html-to-image, which drops stylesheet fills inside inline SVGs (LUV came out black)
 LUV_COLOURS = {
@@ -157,12 +147,10 @@ def a5_sheets(out, first_number):
     """A4 landscape sheets with the poster twice at A5, one per poster version."""
     assets = []
     for n, (name, label) in enumerate(SHEETS, first_number):
-        at = out.find(f'data-name="{name}"')
-        start = out.rfind('<div', 0, at)
-        poster = card_at(out, start)
-        # the copies are artwork only: no name (no export buttons), no id, no clone marker
-        inner = re.sub(r' (id|data-name|data-scale|data-pdf|data-clone-of)="[^"]*"', '', poster)
-        half = f'<div class="half">{inner}</div>'
+        if f'data-name="{name}"' not in out:
+            sys.exit(f'template: no poster named {name}')
+        # empty: the page script copies the poster in when the page loads (keeps the HTML small)
+        half = f'<div class="half" data-copy-of="{name}"></div>'
         assets.append(
             f'<!-- A4 LANDSCAPE, 2 x A5 {label.upper()} --><div class="asset"><div class="meta">#{n} &middot; '
             f'Poster &middot; A4 landscape, 2 &times; A5, {label}</div><div class="frame">'

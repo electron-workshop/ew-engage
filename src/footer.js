@@ -23,6 +23,15 @@
 
   /* ════════ artwork ════════ */
 
+  // A4 landscape sheets: copy the poster in twice at A5 (artwork only, no export buttons)
+  $$('.half[data-copy-of]').forEach(half => {
+    const src = document.querySelector(`.card[data-name="${half.dataset.copyOf}"]`);
+    if (!src || half.firstElementChild) return;
+    const copy = src.cloneNode(true);
+    ['id', 'data-name', 'data-scale', 'data-pdf', 'data-clone-of'].forEach(a => copy.removeAttribute(a));
+    half.appendChild(copy);
+  });
+
   // poster variants always take the main poster's text, so only that one needs editing
   $$('[data-clone-of]').forEach(card => {
     const src = document.getElementById(card.dataset.cloneOf);
